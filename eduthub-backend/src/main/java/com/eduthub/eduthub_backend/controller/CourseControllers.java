@@ -10,6 +10,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/courses")
+
 public class CourseControllers {
 
     List<Course> courseList = new ArrayList<>();
@@ -25,6 +26,16 @@ public class CourseControllers {
     public ResponseEntity<List<Course>> getAllCourses() {
         return new ResponseEntity<>(courseList, HttpStatus.OK);
     }
+    @PutMapping("query/{code}")
+    public String queryCourse(@PathVariable String code) throws Exception {
+        if(code.startsWith("*")){
+            throw new IllegalArgumentException("It is having a special character");
+        }
+        else if(code.startsWith("6")){
+            throw new Exception();
+        }
+        return code;
+    }
 
 
     @GetMapping("{courseCode}")
@@ -35,7 +46,6 @@ public class CourseControllers {
                 return new ResponseEntity<>(course, HttpStatus.OK);
             }
         }
-
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
 
@@ -77,13 +87,10 @@ public class CourseControllers {
 
         for (Course course : courseList) {
             if (course.getCourseCode().equalsIgnoreCase(courseCode)) {
-
                 courseList.remove(course);
                 return new ResponseEntity<>("Course deleted successfully", HttpStatus.OK);
             }
         }
-
         return new ResponseEntity<>("Course not found", HttpStatus.NOT_FOUND);
     }
 }
-
